@@ -20,6 +20,7 @@ body {
     justify-content: center;
     cursor: pointer;
     border-radius: 8px;
+    font-size: 72px;
 }
 .cell:hover {
     background-color: #3d3d5e;
@@ -28,4 +29,10 @@ button {
     padding: 10px 20px;
     font-size: 16px;
     cursor: pointer;
+}
+.x {
+    color: #ff6b6b;
+}
+.o {
+    color: #4dabf7;
 }

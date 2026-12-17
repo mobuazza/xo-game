@@ -28,6 +28,7 @@ function play(i, cell) {
 
     board[i] = current;
     cell.textContent = current;
+    cell.classList.add(current === "X" ? "x" : "o");
 
     if (wins.some(w => w.every(k => board[k] === current))) {
         statusEl.textContent = "Winner: " + current+ " 🎉";

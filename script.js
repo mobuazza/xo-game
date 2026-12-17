@@ -3,6 +3,11 @@ const statusEl = document.getElementById('status');
 const resetBtn = document.getElementById('reset');
 
 let board, current, gameOver;
+const wins = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6]
+]
 
 function startGame() {
     board = Array(9).fill("");
@@ -18,4 +23,24 @@ function startGame() {
     }
 }
 
+function play(i, cell) {
+    if (board[i] !== "" || gameOver) return;
+
+    board[i] = current;
+    cell.textContent = current;
+
+    if (wins.some(w => w.every(k => board[k] === current))) {
+        statusEl.textContent = "Winner: " + current+ " 🎉";
+        gameOver = true;
+    }
+    else if (board.every(c => c !== "")) {
+        statusEl.textContent = "Draw 🤝";
+        gameOver = true;
+    } else {
+        current = current === "X" ? "O" : "X";
+        statusEl.textContent = "Turn: " + current;
+    }
+}
+
+resetBtn.addEventListener('click', startGame);
 startGame();
